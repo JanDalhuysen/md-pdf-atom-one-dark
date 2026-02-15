@@ -112,8 +112,7 @@ int main(int argc, char *argv[])
 
     std::string pandoc_cmd =
         "pandoc \"" + input_file + "\" -o \"" + output_pdf +
-        "\" --from markdown -V geometry:margin=1in --lua-filter=emoji.lua --pdf-engine=lualatex -H " + header_file +
-        " --listings";
+        "\" --from markdown -V geometry:margin=1in --lua-filter=emoji.lua --pdf-engine=lualatex -H " + header_file;
 
     // Run first time
     run_command(pandoc_cmd + " 2> " + log_file);
