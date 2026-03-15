@@ -1,0 +1,8 @@
+*.md
+*.pdf
+*.html
+
+md2pdf*
+
+tmp
+temp
