@@ -1,4 +1,4 @@
-# Markdown to PDF Converter with Atom One Dark & Emoji Support
+# Markdown to PDF Converter with Atom One Dark and Emoji Support
 
 This project provides two C++ tools to convert Markdown files to PDF, each with a different approach to styling and emoji support.
 
@@ -6,14 +6,14 @@ This project provides two C++ tools to convert Markdown files to PDF, each with 
 
 ### 1. HTML-based Converter (`md_to_pdf_html.cpp`)
 
-Converts Markdown to PDF via HTML using Chromium.
+Converts Markdown to PDF via HTML using Chromium, then flattens pages into a single tall PDF.
 
 - **Features**:
   - **Atom One Dark** color scheme.
   - **MathJax** support for LaTeX equations.
-  - **System Fonts** (Arial/Roboto/Segoe UI) for clean rendering.
-  - **Emoji Support** via system fonts.
-- **Process**: Markdown -> Pandoc (HTML) -> Chromium (PDF).
+  - **Custom CSS** with Roboto for body text and JetBrains Mono for code.
+  - **Single-page flattening** using `pdfinfo` + `pdfjam`.
+- **Process**: Markdown -> Pandoc (HTML body) -> Chromium (PDF) -> pdfjam (single tall PDF).
 
 ### 2. LaTeX-based Converter (`md_to_pdf_latex.cpp`)
 
@@ -32,6 +32,8 @@ Ensure you have the following installed and in your system PATH:
 - **C++ Compiler** (g++)
 - **Pandoc**
 - **Chromium** (for HTML converter)
+- **pdfinfo** (usually from Poppler, e.g. `poppler-utils`)
+- **pdfjam** (for HTML single-page flattening, often from TeX Live)
 - **LuaLaTeX** (usually part of TeX Live or MiKTeX)
 - **Fonts**: `Noto Color Emoji` or `Segoe UI Emoji` (for emojis).
 
@@ -39,9 +41,18 @@ Ensure you have the following installed and in your system PATH:
 
 Compile the programs using `g++`:
 
+Windows:
+
 ```bash
 g++ md_to_pdf_html.cpp -o md2pdf_html.exe
 g++ md_to_pdf_latex.cpp -o md2pdf_latex.exe
+```
+
+Linux:
+
+```bash
+g++ md_to_pdf_html.cpp -o md2pdf_html
+g++ md_to_pdf_latex.cpp -o md2pdf_latex
 ```
 
 ## Usage
@@ -49,20 +60,25 @@ g++ md_to_pdf_latex.cpp -o md2pdf_latex.exe
 ### HTML Method
 
 ```bash
-./md2pdf_html.exe <input_file.md>
+./md2pdf_html <input_file.md>
 ```
 
-Output: `<filename>_html.pdf`
+Outputs:
+
+- `<filename>_html.pdf` (direct Chromium output)
+- `<filename>_single.pdf` (flattened single-page output via `pdfjam`)
 
 ### LaTeX Method
 
 ```bash
-./md2pdf_latex.exe <input_file.md>
+./md2pdf_latex <input_file.md>
 ```
 
 Output: `<filename>_latex.pdf`
 
 _Note: If the LaTeX converter encounters missing emojis, it will automatically update `emoji.lua` and retry the conversion._
+
+_Note: The current programs keep intermediate files (for example `*_body.html`, `*_full.html`, and `pandoc_log.txt`) because cleanup is commented out in source._
 
 ## Files
 
@@ -74,6 +90,7 @@ _Note: If the LaTeX converter encounters missing emojis, it will automatically u
 ## Example
 
 Markdown:
+
 ```markdown
 ### 🧮 Setup
 
@@ -106,7 +123,6 @@ When the root is repeated, the general solution is:
 $$
 \boxed{y(x) = (C_1 + C_2 x) e^{r x}}
 $$
-
 ```
 
 HTML:
