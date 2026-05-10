@@ -10,20 +10,20 @@
 
 namespace fs = std::filesystem;
 
-// Atom One Dark Colors
+// Atom One Dark
 const std::string BASE_CSS_STYLE = R"(
 <style>
     @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700&display=swap');
 
     :root {
-        --black: #181a1f;
+        --black: #262b34;
         --bg0: #282c34;
-        --bg1: #31353f;
-        --bg2: #393f4a;
-        --bg3: #3b3f4c;
-        --bg-d: #21252b;
-        --bg-blue: #73b8f1;
-        --bg-yellow: #ebd09c;
+        --bg1: #262b34;
+        --bg2: #5c6370;
+        --bg3: #7f848e;
+        --bg-d: #262b34;
+        --bg-blue: #61afef;
+        --bg-yellow: #e5c07b;
         --fg: #abb2bf;
         --purple: #c678dd;
         --green: #98c379;
@@ -31,13 +31,13 @@ const std::string BASE_CSS_STYLE = R"(
         --blue: #61afef;
         --yellow: #e5c07b;
         --cyan: #56b6c2;
-        --red: #e86671;
+        --red: #e06c75;
         --grey: #5c6370;
-        --light-grey: #848b98;
-        --dark-cyan: #2b6f77;
-        --dark-red: #993939;
-        --dark-yellow: #93691d;
-        --dark-purple: #8a3fa0;
+        --light-grey: #7f848e;
+        --dark-cyan: #56b6c2;
+        --dark-red: #be5046;
+        --dark-yellow: #d19a66;
+        --dark-purple: #c678dd;
     }
 
     @page { margin: 0; }
@@ -57,6 +57,10 @@ const std::string BASE_CSS_STYLE = R"(
     h1, h2, h3, h4, h5, h6 {
         color: var(--blue);
         margin-top: 1.5em;
+    }
+
+    span {
+        color: var(--yellow);
     }
 
     h1 { border-bottom: 1px solid var(--bg2); padding-bottom: 0.3em; }
@@ -115,36 +119,36 @@ const std::string BASE_CSS_STYLE = R"(
 )";
 
 const std::string PYGMENTS_CSS = R"(
-    /* Pygments (pygments) highlight style for Pandoc HTML */
-    pre code span.al { color: #ff0000; font-weight: bold; }
-    pre code span.an { color: #60a0b0; font-weight: bold; font-style: italic; }
-    pre code span.at { color: #7d9029; }
-    pre code span.bn { color: #40a070; }
-    pre code span.bu { color: #008000; }
-    pre code span.cf { color: #007020; font-weight: bold; }
-    pre code span.ch { color: #4070a0; }
-    pre code span.cn { color: #880000; }
-    pre code span.co { color: #60a0b0; font-style: italic; }
-    pre code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; }
-    pre code span.do { color: #ba2121; font-style: italic; }
-    pre code span.dt { color: #902000; }
-    pre code span.dv { color: #40a070; }
-    pre code span.er { color: #ff0000; font-weight: bold; }
-    pre code span.ex { }
-    pre code span.fl { color: #40a070; }
-    pre code span.fu { color: #06287e; }
-    pre code span.im { color: #008000; font-weight: bold; }
-    pre code span.in { color: #60a0b0; font-weight: bold; font-style: italic; }
-    pre code span.kw { color: #007020; font-weight: bold; }
-    pre code span.op { color: #666666; }
-    pre code span.ot { color: #007020; }
-    pre code span.pp { color: #bc7a00; }
-    pre code span.sc { color: #4070a0; }
-    pre code span.ss { color: #bb6688; }
-    pre code span.st { color: #4070a0; }
-    pre code span.va { color: #19177c; }
-    pre code span.vs { color: #4070a0; }
-    pre code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; }
+    /* Pygments (pygments) highlight style for Pandoc HTML - Atom One Dark */
+    pre code span.al { color: #e06c75; font-weight: bold; }                    /* Alert */
+    pre code span.an { color: #56b6c2; font-weight: bold; font-style: italic; } /* Annotation */
+    pre code span.at { color: #d19a66; }                                      /* Attribute */
+    pre code span.bn { color: #d19a66; }                                      /* BaseN */
+    pre code span.bu { color: #e5c07b; }                                      /* Built-in */
+    pre code span.cf { color: #c678dd; font-weight: bold; }                    /* ControlFlow */
+    pre code span.ch { color: #98c379; }                                      /* Char */
+    pre code span.cn { color: #d19a66; }                                      /* Constant */
+    pre code span.co { color: #5c6370; font-style: italic; }                   /* Comment */
+    pre code span.cv { color: #56b6c2; font-weight: bold; font-style: italic; } /* CommentVar */
+    pre code span.do { color: #7f848e; font-style: italic; }                   /* Documentation */
+    pre code span.dt { color: #e5c07b; }                                      /* DataType */
+    pre code span.dv { color: #d19a66; }                                      /* DecVal */
+    pre code span.er { color: #e06c75; font-weight: bold; }                    /* Error */
+    pre code span.ex { color: #61afef; font-weight: bold; }                    /* Extension */
+    pre code span.fl { color: #d19a66; }                                      /* Float */
+    pre code span.fu { color: #61afef; font-weight: bold; }                    /* Function */
+    pre code span.im { color: #c678dd; font-weight: bold; }                    /* Import */
+    pre code span.in { color: #56b6c2; font-weight: bold; font-style: italic; } /* Information */
+    pre code span.kw { color: #c678dd; font-weight: bold; }                    /* Keyword */
+    pre code span.op { color: #56b6c2; }                                      /* Operator */
+    pre code span.ot { color: #d19a66; }                                      /* Other */
+    pre code span.pp { color: #61afef; }                                      /* Preprocessor */
+    pre code span.sc { color: #98c379; }                                      /* SpecialChar */
+    pre code span.ss { color: #98c379; }                                      /* SpecialString */
+    pre code span.st { color: #98c379; }                                      /* String */
+    pre code span.va { color: #e06c75; }                                      /* Variable */
+    pre code span.vs { color: #98c379; }                                      /* VerbatimString */
+    pre code span.wa { color: #e5c07b; font-weight: bold; font-style: italic; } /* Warning */
 )";
 
 void run_command(const std::string &cmd)
