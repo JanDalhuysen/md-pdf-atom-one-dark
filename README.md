@@ -1,6 +1,37 @@
 # Markdown to PDF Converter with Atom One Dark and Emoji Support
 
-This project provides two C++ tools to convert Markdown files to PDF, each with a different approach to styling and emoji support.
+Convert Markdown to PDF with either Chromium or LuaLaTeX. Both converters have C++ and Node.js entry points. Run them from this directory.
+
+## One Dark and tables
+
+Edit [one-dark.css](one-dark.css) to change the shared palette. Keep each variable on its own line with a six-digit hex value so the LaTeX filter can read it.
+The defaults come from [Atom One Dark Syntax](https://github.com/atom/one-dark-syntax/blob/master/styles/colors.less) and
+[One Dark UI](https://github.com/atom/one-dark-ui/blob/master/styles/ui-variables-custom.less).
+Images, emoji and explicitly styled input retain their own colours.
+
+Use Markdown alignment markers to left-align labels, centre statuses and right-align measurements. Both engines repeat table headers across pages.
+Chromium also uses tabular numerals, compact spacing on wide tables and a darker header background.
+
+```markdown
+| Measurement | Status | Value |
+|:------------|:------:|------:|
+| Frame rate  | Ready  | 30 Hz |
+| Duration    | Ready  | 42 s  |
+```
+
+### Node.js quick start
+
+```sh
+node md_to_pdf_html.js input.md
+node md_to_pdf_latex.js input.md
+```
+
+These commands use the same external tools as the compiled versions but need no C++ compiler.
+
+The Node.js HTML converter accepts `$...$` and `\(...\)` for inline equations,
+and `$$...$$` and `\[...\]` for display equations. Pandoc's
+`tex_math_single_backslash` extension makes `\(` and `\[` start equations.
+Use code spans or fenced code to show the delimiters literally.
 
 ## Tools
 
@@ -29,11 +60,11 @@ Converts Markdown to PDF via LuaLaTeX.
 
 Ensure you have the following installed and in your system PATH:
 
-- **C++ Compiler** (g++)
+- **C++ Compiler** (g++ with C++17, for compiled versions only)
 - **Pandoc**
-- **Chromium** (for HTML converter)
+- **Chromium** for the HTML converter. On Windows the default is Google Chrome under Program Files. Set `CHROME_PATH` to override the executable.
 - **pdfinfo** (usually from Poppler, e.g. `poppler-utils`)
-- **pdfjam** (for HTML single-page flattening, often from TeX Live)
+- **pdfjam** for single-page output. On Windows, if pdfjam is missing, install PyMuPDF with `python -m pip install pymupdf` instead. This fallback also skips pdfinfo.
 - **LuaLaTeX** (usually part of TeX Live or MiKTeX)
 - **Fonts**: `Noto Color Emoji` or `Segoe UI Emoji` (for emojis).
 
@@ -44,15 +75,15 @@ Compile the programs using `g++`:
 Windows:
 
 ```bash
-g++ md_to_pdf_html.cpp -o md2pdf_html.exe
-g++ md_to_pdf_latex.cpp -o md2pdf_latex.exe
+g++ -std=c++17 md_to_pdf_html.cpp -o md2pdf_html.exe
+g++ -std=c++17 md_to_pdf_latex.cpp -o md2pdf_latex.exe
 ```
 
 Linux:
 
 ```bash
-g++ md_to_pdf_html.cpp -o md2pdf_html
-g++ md_to_pdf_latex.cpp -o md2pdf_latex
+g++ -std=c++17 md_to_pdf_html.cpp -o md2pdf_html
+g++ -std=c++17 md_to_pdf_latex.cpp -o md2pdf_latex
 ```
 
 ## Usage
@@ -85,7 +116,10 @@ _Note: The current programs keep intermediate files (for example `*_body.html`, 
 - `md_to_pdf_html.cpp`: Source for HTML converter.
 - `md_to_pdf_latex.cpp`: Source for LaTeX converter.
 - `emoji.lua`: Pandoc Lua filter for handling emojis.
-- `emoji_header.tex`: LaTeX header definitions.
+- `one-dark.css`: Shared colours and HTML layout, embedded into the generated HTML.
+- `tables.lua`: LaTeX table sizing, wrapping, heading styles and palette import.
+- `emoji_header.tex`: Shared LaTeX header and syntax highlighting.
+- `flatten.py`: Windows fallback for tall PDFs.
 
 ## Example
 

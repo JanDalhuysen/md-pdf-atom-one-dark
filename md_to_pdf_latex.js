@@ -5,17 +5,6 @@ const { promisify } = require("util");
 
 const execAsync = promisify(exec);
 
-const LATEX_HEADER = `
-\\hyphenpenalty=10000
-\\exhyphenpenalty=10000
-
-\\pagenumbering{gobble} % This line disables page numbers for the entire document
-
-\\usepackage{fontspec}
-\\newfontfamily\\emoji{Noto Color Emoji}[Renderer=Harfbuzz]
-\\newcommand{\\emojiChar}[1]{{\\emoji #1}}
-`;
-
 async function runCommand(cmd) {
   console.log(`Running: ${cmd}`);
   try {
@@ -90,14 +79,10 @@ async function main() {
   const inputPath = path.parse(inputFile);
   const stem = inputPath.name;
   const outputPdf = `${stem}_latex.pdf`;
-  const headerFile = "emoji_header.tex";
   const logFile = "pandoc_log.txt";
 
-  // 1. Create temporary header file
-  await fs.writeFile(headerFile, LATEX_HEADER, "utf8");
-
   // 2. Run Pandoc with LuaLaTeX and the header, capturing stderr
-  const pandocCmd = `pandoc "${inputFile}" -o "${outputPdf}" --from markdown -V geometry:margin=1in --lua-filter=emoji.lua --pdf-engine=lualatex -H ${headerFile}`;
+  const pandocCmd = `pandoc "${inputFile}" -o "${outputPdf}" --from markdown -V geometry:margin=1in -V colorlinks=true -V urlcolor=odblue -V linkcolor=odblue -V citecolor=odblue --lua-filter=tables.lua --lua-filter=emoji.lua --pdf-engine=lualatex`;
 
   // Run first time, capture stderr to log file
   await runCommand(`${pandocCmd} 2> ${logFile}`);
@@ -115,7 +100,6 @@ async function main() {
   }
 
   // 5. Cleanup (Optional, matching the commented-out C++ code)
-  // await fs.unlink(headerFile);
   // await fs.unlink(logFile);
 
   console.log(`Successfully created ${outputPdf}`);

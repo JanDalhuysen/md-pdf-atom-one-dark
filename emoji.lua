@@ -13,7 +13,7 @@ function is_emoji(char)
 		-- or (code >= 0x1FA70 and code <= 0x1FAFF) -- Symbols and Pictographs Extended-A
 		-- or (code >= 0x200D and code <= 0x200D)   -- Zero Width Joiner (ZWJ)
 		-- or (code >= 0x2300 and code <= 0x23FF)   -- Misc Technical (Hourglass, Watch, Keyboards, etc.)
-		-- or (code >= 0x2B50 and code <= 0x2B50)   -- Star
+		or (code == 0x2B50)   -- Star
 		-- or (code >= 0x2194 and code <= 0x2199)   -- Arrows (some)
 		-- or (code >= 0x2934 and code <= 0x2935)   -- Arrows (curved)
 		or (code == 0x1F9E9)

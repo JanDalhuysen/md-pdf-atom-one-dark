@@ -1,9 +1,34 @@
-
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
-
-\pagenumbering{gobble} % This line disables page numbers for the entire document
-
+\pagenumbering{gobble}
 \usepackage{fontspec}
-\newfontfamily\emoji{Noto Color Emoji}[Renderer=Harfbuzz]
+\IfFontExistsTF{Cascadia Code}{\setmonofont{Cascadia Code}[Scale=MatchLowercase]}{}
+\IfFontExistsTF{Noto Color Emoji}
+  {\newfontfamily\emoji{Noto Color Emoji}[Renderer=Harfbuzz]}
+  {\IfFontExistsTF{Segoe UI Emoji}
+    {\newfontfamily\emoji{Segoe UI Emoji}[Renderer=Harfbuzz]}
+    {\newcommand{\emoji}{\normalfont}}}
 \newcommand{\emojiChar}[1]{{\emoji #1}}
+
+% The palette definitions come from one-dark.css via tables.lua.
+\AtBeginDocument{%
+  \pagecolor{odbackground}\color{odtext}%
+  \hypersetup{colorlinks=true,allcolors=odblue}%
+}
+\AddToHook{env/longtable/begin}{\small\renewcommand{\arraystretch}{1.3}}
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\odheader}[1]{\textcolor{odblue}{\textbf{#1}}}
+
+% Keep Pandoc's token classes and replace its default light-theme colours.
+\makeatletter
+\newcommand{\odtokens}[2]{%
+  \@for\tokenname:=#2\do{%
+    \expandafter\def\csname\tokenname Tok\endcsname##1{\textcolor{od#1}{##1}}}}
+\odtokens{blue}{Extension,Function,Preprocessor}
+\odtokens{green}{Char,SpecialChar,SpecialString,String,VerbatimString}
+\odtokens{purple}{ControlFlow,Import,Keyword}
+\odtokens{orange}{Attribute,BaseN,Constant,DecVal,Float,Other}
+\odtokens{yellow}{BuiltIn,DataType,Warning}
+\odtokens{cyan}{Annotation,CommentVar,Information,Operator}
+\odtokens{red}{Alert,Error,Variable}
+\odtokens{comment}{Comment,Documentation}
+\makeatother
